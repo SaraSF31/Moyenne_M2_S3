@@ -8,93 +8,335 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f5fb;color:#202b43;padding:16px}
+
+body{
+font-family:Arial,sans-serif;
+background:#f3f5fb;
+color:#202b43;
+padding:16px;
+}
+
 .container{max-width:950px;margin:auto}
-header{background:linear-gradient(135deg,#172554,#4f46e5);color:white;padding:30px 15px;border-radius:18px;text-align:center;margin-bottom:20px}
+
+header{
+background:linear-gradient(135deg,#172554,#4f46e5);
+color:white;
+padding:30px 15px;
+border-radius:18px;
+text-align:center;
+margin-bottom:20px;
+}
+
 header h1{font-size:24px;margin-bottom:10px}
-header p{color:#dbeafe;margin-top:5px;font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
-.card{background:white;padding:17px;border-radius:13px}
+header p{color:#dbeafe;margin-top:6px;font-size:13px}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+margin-bottom:20px;
+}
+
+.card{
+background:white;
+padding:17px;
+border-radius:13px;
+box-shadow:0 3px 12px #00000008;
+}
+
 .card p{font-size:12px;color:#64748b}
 .card h2{color:#4338ca;margin-top:8px}
-.final{background:linear-gradient(135deg,#172554,#4f46e5);color:white;text-align:center;padding:25px;border-radius:16px;margin-bottom:20px}
+
+.final{
+background:linear-gradient(135deg,#172554,#4f46e5);
+color:white;
+text-align:center;
+padding:25px;
+border-radius:16px;
+margin-bottom:20px;
+}
+
 .final h1{font-size:42px;margin:12px 0}
 .final p{font-size:13px;color:#dbeafe}
-.progress{height:9px;background:#ffffff35;border-radius:20px;margin-top:15px;overflow:hidden}
-.bar{height:100%;background:#4ade80;width:0%;transition:.3s}
-.section{background:white;padding:18px;border-radius:14px;margin-bottom:18px}
-.section h2{font-size:19px;color:#3730a3;margin-bottom:6px}
-.unit-info{font-size:12px;color:#64748b;margin-bottom:15px}
-.module{padding:15px 0;border-bottom:1px solid #e8edf5}
+
+.progress{
+height:9px;
+background:#ffffff35;
+border-radius:20px;
+margin-top:15px;
+overflow:hidden;
+}
+
+.bar{
+height:100%;
+background:#4ade80;
+width:0%;
+transition:.3s;
+}
+
+.section{
+background:white;
+padding:18px;
+border-radius:14px;
+margin-bottom:18px;
+box-shadow:0 3px 12px #00000008;
+}
+
+.section h2{
+font-size:18px;
+color:#3730a3;
+margin-bottom:7px;
+}
+
+.unit-info{
+font-size:12px;
+color:#64748b;
+margin-bottom:15px;
+}
+
+.module{
+padding:15px 0;
+border-bottom:1px solid #e8edf5;
+}
+
 .module:last-child{border:0}
-.module-name{font-weight:bold;font-size:14px;margin-bottom:11px}
-.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.field label{display:block;font-size:11px;color:#64748b;margin-bottom:5px}
-input{width:100%;padding:11px 5px;border:1px solid #dbe1ec;border-radius:8px;text-align:center;font-size:15px}
-input:focus{outline:2px solid #818cf8}
-input:disabled{background:#f1f5f9}
-.average{background:#eef2ff;color:#3730a3;font-weight:bold;border-radius:8px;padding:11px;text-align:center}
-.status{font-size:12px;font-weight:bold;padding:10px;border-radius:8px;text-align:center;margin-top:10px}
+
+.module-name{
+font-weight:bold;
+font-size:14px;
+margin-bottom:11px;
+line-height:1.5;
+}
+
+.module-info{
+font-size:12px;
+color:#64748b;
+margin-top:4px;
+font-weight:normal;
+}
+
+.fields{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:9px;
+}
+
+.field label{
+display:block;
+font-size:11px;
+color:#64748b;
+margin-bottom:5px;
+}
+
+input{
+width:100%;
+padding:11px 5px;
+border:1px solid #dbe1ec;
+border-radius:8px;
+text-align:center;
+font-size:15px;
+}
+
+input:focus{
+outline:2px solid #818cf8;
+border-color:#6366f1;
+}
+
+input:disabled{
+background:#f1f5f9;
+color:#94a3b8;
+}
+
+.average{
+background:#eef2ff;
+color:#3730a3;
+font-weight:bold;
+border-radius:8px;
+padding:11px;
+text-align:center;
+font-size:14px;
+}
+
+.status{
+font-size:12px;
+font-weight:bold;
+padding:10px;
+border-radius:8px;
+text-align:center;
+margin-top:10px;
+}
+
 .valid{background:#dcfce7;color:#15803d}
 .invalid{background:#fee2e2;color:#dc2626}
 .pending{background:#f1f5f9;color:#64748b}
-.unit-result{background:#f8faff;border:1px solid #e0e7ff;padding:15px;border-radius:11px;margin-top:15px}
-.unit-result h3{font-size:14px;color:#3730a3;margin-bottom:10px}
-.unit-average{font-size:25px;font-weight:bold;color:#3730a3}
-.unit-details{font-size:12px;color:#64748b;margin-top:5px}
-.note{background:#eff6ff;color:#1e40af;padding:15px;border-radius:9px;font-size:13px;line-height:1.8;margin-top:15px}
-.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-button{padding:13px 17px;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
+
+.unit-result{
+background:#f8faff;
+border:1px solid #e0e7ff;
+padding:15px;
+border-radius:11px;
+margin-top:15px;
+}
+
+.unit-result h3{
+font-size:14px;
+color:#3730a3;
+margin-bottom:10px;
+}
+
+.unit-average{
+font-size:25px;
+font-weight:bold;
+color:#3730a3;
+}
+
+.unit-details{
+font-size:12px;
+color:#64748b;
+margin-top:5px;
+}
+
+.note{
+background:#eff6ff;
+color:#1e40af;
+padding:15px;
+border-radius:9px;
+font-size:13px;
+line-height:1.8;
+margin-top:15px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+font-size:13px;
+}
+
+th,td{
+padding:12px 8px;
+text-align:left;
+border-bottom:1px solid #e8edf5;
+}
+
+th{
+background:#eef2ff;
+color:#3730a3;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:18px;
+}
+
+button{
+padding:13px 17px;
+border:0;
+border-radius:9px;
+font-weight:bold;
+cursor:pointer;
+}
+
 .print{background:#4338ca;color:white}
 .reset{background:#fee2e2;color:#b91c1c}
-footer{text-align:center;color:#94a3b8;font-size:12px;padding:20px}
+
+footer{
+text-align:center;
+color:#94a3b8;
+font-size:12px;
+padding:20px;
+}
+
 @media(max-width:600px){
 .cards{grid-template-columns:1fr 1fr}
 .card:last-child{grid-column:1/-1}
 .section{padding:13px}
 header h1{font-size:20px}
+.fields{gap:6px}
+.field label{font-size:10px}
+input{font-size:14px;padding:10px 3px}
+.average{font-size:12px;padding:10px 3px}
+table{font-size:11px}
+th,td{padding:9px 5px}
 }
+
 @media print{
 body{background:white}
 .buttons{display:none}
+.section,.card{box-shadow:none;border:1px solid #ddd}
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
 <header>
 <h1>🎓 Calculateur de Moyennes</h1>
 <p>Master 2 - Sécurité Informatique</p>
-<p>Semestre 3 | 2026-2027</p>
+<p>Semestre 3 | Année universitaire 2026-2027</p>
 </header>
 
 <div class="cards">
-<div class="card"><p>Nombre de modules</p><h2>8</h2></div>
-<div class="card"><p>Nombre d'unités</p><h2>4</h2></div>
-<div class="card"><p>Modules complétés</p><h2 id="completed">0 / 8</h2></div>
+
+<div class="card">
+<p>Nombre de modules</p>
+<h2>8</h2>
+</div>
+
+<div class="card">
+<p>Nombre d'unités</p>
+<h2>5</h2>
+</div>
+
+<div class="card">
+<p>Modules complétés</p>
+<h2 id="completed">0 / 8</h2>
+</div>
+
 </div>
 
 <div class="final">
 <p>MOYENNE GÉNÉRALE DU SEMESTRE</p>
 <h1 id="general">-- / 20</h1>
 <p id="generalStatus">En attente des notes</p>
-<div class="progress"><div class="bar" id="bar"></div></div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
 </div>
 
 <div id="units"></div>
 
 <div class="section">
+
 <h2>📊 Récapitulatif du semestre</h2>
-<div id="summary"></div>
+
+<div style="overflow-x:auto;margin-top:15px">
+<table>
+<thead>
+<tr>
+<th>Unité</th>
+<th>Coeff.</th>
+<th>Crédits</th>
+<th>Moyenne</th>
+<th>Résultat</th>
+</tr>
+</thead>
+
+<tbody id="summary"></tbody>
+
+</table>
+</div>
 
 <div class="note">
 <b>Mode de calcul :</b><br>
 Modules classiques : 40% CC + 60% Examen.<br>
-Méthodologie et matière au choix : 100% Examen.<br>
-Moyenne de l'unité = Somme (Moyenne du module × Coefficient) / Coefficient total de l'unité.<br>
-Moyenne générale = Somme (Moyenne du module × Coefficient) / 18.<br>
+Méthodologie de recherche et matière au choix : 100% Examen.<br>
+Moyenne unité = Somme (Moyenne module × Coefficient) / Total coefficients de l'unité.<br>
+Moyenne générale = Somme (Moyenne module × Coefficient) / 18.<br>
 Seuil indicatif de validation : 10/20.
 </div>
 
@@ -102,57 +344,123 @@ Seuil indicatif de validation : 10/20.
 <button class="print" onclick="window.print()">🖨️ Imprimer</button>
 <button class="reset" onclick="resetAll()">↻ Réinitialiser</button>
 </div>
+
 </div>
 
-<footer>Calculateur M2 SI - Semestre 3</footer>
+<footer>
+Calculateur M2 SI - Semestre 3
+</footer>
+
 </div>
 
 <script>
 
+// ======================================
+// STRUCTURE DES UNITÉS ET DES MODULES
+// ======================================
+
 const units = [
+
 {
-id:"UEF",
-name:"Unité d'Enseignement Fondamentale (UEF)",
-coef:12,
-credits:18,
+id:"UEF31",
+name:"UEF31 - Unité d'Enseignement Fondamentale",
+coef:6,
+credits:9,
 modules:[
-{id:"m1",name:"Sécurité des systèmes d'exploitation",coef:3,type:"cc"},
-{id:"m2",name:"Virtualisation, Cloud Computing et sécurité",coef:3,type:"cc"},
-{id:"m3",name:"Authentification et contrôle d'accès",coef:3,type:"cc"},
-{id:"m4",name:"Sécurité des applications Web et mobiles",coef:3,type:"cc"}
-]
+{
+id:"m1",
+name:"Sécurité des systèmes d'exploitation",
+coef:3,
+type:"cc"
 },
 {
-id:"UEM",
-name:"Unité d'Enseignement Méthodologique (UEM)",
+id:"m2",
+name:"Virtualisation, Cloud Computing et sécurité",
+coef:3,
+type:"cc"
+}
+]
+},
+
+{
+id:"UEF32",
+name:"UEF32 - Unité d'Enseignement Fondamentale",
+coef:6,
+credits:9,
+modules:[
+{
+id:"m3",
+name:"Authentification et contrôle d'accès",
+coef:3,
+type:"cc"
+},
+{
+id:"m4",
+name:"Sécurité des applications Web et mobiles",
+coef:3,
+type:"cc"
+}
+]
+},
+
+{
+id:"UEM3",
+name:"UEM3 - Unité d'Enseignement Méthodologique",
 coef:4,
 credits:9,
 modules:[
-{id:"m5",name:"Criminalistique numérique",coef:2,type:"cc"},
-{id:"m6",name:"Programmation et sûreté des systèmes répartis",coef:2,type:"cc"}
-]
+{
+id:"m5",
+name:"Criminalistique numérique",
+coef:2,
+type:"cc"
 },
 {
-id:"UET",
-name:"Unité d'Enseignement Transversale (UET)",
+id:"m6",
+name:"Programmation et sûreté des systèmes répartis",
+coef:2,
+type:"cc"
+}
+]
+},
+
+{
+id:"UET3",
+name:"UET3 - Unité d'Enseignement Transversale",
 coef:1,
 credits:2,
 modules:[
-{id:"m7",name:"Méthodologie de recherche",coef:1,type:"exam"}
+{
+id:"m7",
+name:"Méthodologie de recherche",
+coef:1,
+type:"exam"
+}
 ]
 },
+
 {
-id:"UED",
-name:"Unité d'Enseignement Découverte (UED)",
+id:"UED3",
+name:"UED3 - Unité d'Enseignement Découverte",
 coef:1,
 credits:1,
 modules:[
-{id:"m8",name:"Matière au choix",coef:1,type:"exam"}
+{
+id:"m8",
+name:"Matière au choix",
+coef:1,
+type:"exam"
+}
 ]
 }
+
 ];
 
-const allModules=units.flatMap(u=>u.modules);
+const allModules=units.flatMap(unit=>unit.modules);
+
+// ======================================
+// CRÉATION DES UNITÉS
+// ======================================
 
 function createApp(){
 
@@ -161,75 +469,139 @@ const container=document.getElementById("units");
 units.forEach(unit=>{
 
 const section=document.createElement("div");
+
 section.className="section";
 
 section.innerHTML=`
 <h2>${unit.name}</h2>
+
 <div class="unit-info">
 Coefficient : ${unit.coef} | Crédits : ${unit.credits}
 </div>
+
 <div id="${unit.id}_modules"></div>
 
 <div class="unit-result">
+
 <h3>📈 Moyenne de l'unité</h3>
-<div class="unit-average" id="${unit.id}_average">-- / 20</div>
-<div class="unit-details" id="${unit.id}_details">En attente des notes</div>
-<div class="status pending" id="${unit.id}_status">En attente</div>
+
+<div class="unit-average" id="${unit.id}_average">
+-- / 20
+</div>
+
+<div class="unit-details" id="${unit.id}_details">
+En attente des notes
+</div>
+
+<div class="status pending" id="${unit.id}_status">
+En attente
+</div>
+
 </div>
 `;
 
 container.appendChild(section);
 
-const moduleContainer=section.querySelector(`#${unit.id}_modules`);
+const moduleContainer=
+document.getElementById(unit.id+"_modules");
 
-unit.modules.forEach(m=>{
+unit.modules.forEach(module=>{
 
-const cc=m.type==="cc"
-? `<div class="field">
+const ccField=module.type==="cc"
+? `
+<div class="field">
 <label>Contrôle continu /20</label>
-<input type="number" min="0" max="20" step="0.25"
-id="${m.id}_cc" placeholder="CC" oninput="calculate()">
-</div>`
-: `<div class="field">
+<input type="number"
+min="0" max="20" step="0.25"
+id="${module.id}_cc"
+placeholder="CC"
+oninput="calculate()">
+</div>
+`
+: `
+<div class="field">
 <label>Contrôle continu</label>
 <input disabled placeholder="Non applicable">
-</div>`;
+</div>
+`;
 
 const div=document.createElement("div");
+
 div.className="module";
 
 div.innerHTML=`
-<div class="module-name">${m.name}</div>
+
+<div class="module-name">
+${module.name}
+
+<div class="module-info">
+Coefficient : ${module.coef} |
+${module.type==="cc"?"40% CC + 60% Examen":"100% Examen"}
+</div>
+</div>
+
 <div class="fields">
-${cc}
+
+${ccField}
+
 <div class="field">
 <label>Examen /20</label>
-<input type="number" min="0" max="20" step="0.25"
-id="${m.id}_exam" placeholder="Examen" oninput="calculate()">
+<input type="number"
+min="0" max="20" step="0.25"
+id="${module.id}_exam"
+placeholder="Examen"
+oninput="calculate()">
 </div>
+
 <div class="field">
 <label>Moyenne du module</label>
-<div class="average" id="${m.id}_average">-- / 20</div>
+<div class="average" id="${module.id}_average">
+-- / 20
 </div>
 </div>
-<div class="status pending" id="${m.id}_status">En attente</div>
+
+</div>
+
+<div class="status pending" id="${module.id}_status">
+En attente
+</div>
+
 `;
 
 moduleContainer.appendChild(div);
+
 });
 
 });
 
 createSummary();
 loadGrades();
+
 }
 
+// ======================================
+// LECTURE DES NOTES
+// ======================================
+
 function getNote(id){
+
 const value=document.getElementById(id).value.trim();
+
 if(value==="")return null;
+
 const number=Number(value);
-return Number.isFinite(number)&&number>=0&&number<=20?number:null;
+
+if(!Number.isFinite(number)||number<0||number>20){
+return null;
 }
+
+return number;
+
+}
+
+// ======================================
+// CALCUL DES MOYENNES
+// ======================================
 
 function calculate(){
 
@@ -243,59 +615,97 @@ let unitTotal=0;
 let unitCoef=0;
 let unitComplete=true;
 
-unit.modules.forEach(m=>{
+unit.modules.forEach(module=>{
 
-const exam=getNote(m.id+"_exam");
-const cc=m.type==="cc"?getNote(m.id+"_cc"):null;
+const exam=getNote(module.id+"_exam");
 
-const ready=exam!==null&&(m.type==="exam"||cc!==null);
+const cc=module.type==="cc"
+?getNote(module.id+"_cc")
+:null;
 
-const avgEl=document.getElementById(m.id+"_average");
-const status=document.getElementById(m.id+"_status");
+const ready=exam!==null&&
+(module.type==="exam"||cc!==null);
+
+const avgElement=document.getElementById(
+module.id+"_average"
+);
+
+const statusElement=document.getElementById(
+module.id+"_status"
+);
 
 if(!ready){
+
 unitComplete=false;
-avgEl.textContent="-- / 20";
-status.textContent="En attente";
-status.className="status pending";
+
+avgElement.textContent="-- / 20";
+
+statusElement.textContent="En attente";
+statusElement.className="status pending";
+
 return;
+
 }
 
-const avg=m.type==="cc"?(cc*0.4+exam*0.6):exam;
+const average=module.type==="cc"
+?(cc*0.40+exam*0.60)
+:exam;
 
-avgEl.textContent=avg.toFixed(2)+" / 20";
+avgElement.textContent=average.toFixed(2)+" / 20";
 
-unitTotal+=avg*m.coef;
-unitCoef+=m.coef;
+unitTotal+=average*module.coef;
+unitCoef+=module.coef;
+
 completed++;
 
-if(avg>=10){
-status.textContent="✓ Module validé";
-status.className="status valid";
+if(average>=10){
+
+statusElement.textContent="✓ Module validé";
+statusElement.className="status valid";
+
 }else{
-status.textContent="✗ Module non validé";
-status.className="status invalid";
+
+statusElement.textContent="✗ Module non validé";
+statusElement.className="status invalid";
+
 }
 
 });
 
-const avgEl=document.getElementById(unit.id+"_average");
-const details=document.getElementById(unit.id+"_details");
-const status=document.getElementById(unit.id+"_status");
+// Calcul de la moyenne de l'unité
+
+const unitAverageElement=document.getElementById(
+unit.id+"_average"
+);
+
+const unitDetails=document.getElementById(
+unit.id+"_details"
+);
+
+const unitStatus=document.getElementById(
+unit.id+"_status"
+);
 
 if(unitComplete&&unitCoef===unit.coef){
 
 const unitAverage=unitTotal/unitCoef;
 
-avgEl.textContent=unitAverage.toFixed(2)+" / 20";
-details.textContent=`Coefficient : ${unit.coef} | Crédits : ${unit.credits}`;
+unitAverageElement.textContent=
+unitAverage.toFixed(2)+" / 20";
+
+unitDetails.textContent=
+`Coefficient : ${unit.coef} | Crédits : ${unit.credits}`;
 
 if(unitAverage>=10){
-status.textContent="✓ Unité validée";
-status.className="status valid";
+
+unitStatus.textContent="✓ Unité validée";
+unitStatus.className="status valid";
+
 }else{
-status.textContent="✗ Unité non validée";
-status.className="status invalid";
+
+unitStatus.textContent="✗ Unité non validée";
+unitStatus.className="status invalid";
+
 }
 
 totalGeneral+=unitTotal;
@@ -303,154 +713,211 @@ totalCoef+=unit.coef;
 
 }else{
 
-avgEl.textContent="-- / 20";
-details.textContent="En attente des notes";
-status.textContent="En attente";
-status.className="status pending";
+unitAverageElement.textContent="-- / 20";
+unitDetails.textContent="En attente des notes";
+unitStatus.textContent="En attente";
+unitStatus.className="status pending";
 
 }
 
 });
 
-document.getElementById("completed").textContent=completed+" / 8";
+// Nombre de modules complétés
 
-const allComplete=completed===8;
+document.getElementById("completed").textContent=
+completed+" / 8";
 
-if(allComplete&&totalCoef===18){
+// Moyenne générale
+
+if(completed===8&&totalCoef===18){
 
 const mg=totalGeneral/18;
 
-document.getElementById("general").textContent=mg.toFixed(2)+" / 20";
+document.getElementById("general").textContent=
+mg.toFixed(2)+" / 20";
 
 document.getElementById("generalStatus").textContent=
-mg>=10?"✓ Semestre validé (seuil indicatif)":"✗ Semestre non validé";
+mg>=10
+?"✓ Semestre validé (seuil indicatif)"
+:"✗ Semestre non validé";
 
-document.getElementById("bar").style.width=(mg/20*100)+"%";
+document.getElementById("bar").style.width=
+(mg/20*100)+"%";
 
 }else{
 
 document.getElementById("general").textContent="-- / 20";
-document.getElementById("generalStatus").textContent=completed+" / 8 modules complétés";
+
+document.getElementById("generalStatus").textContent=
+completed+" / 8 modules complétés";
+
 document.getElementById("bar").style.width="0%";
 
 }
 
 updateSummary();
 saveGrades();
+
 }
+
+// ======================================
+// TABLEAU RÉCAPITULATIF
+// ======================================
 
 function createSummary(){
 
 const summary=document.getElementById("summary");
 
-summary.innerHTML=`
-<table style="width:100%;border-collapse:collapse;text-align:left;font-size:13px">
-<thead>
-<tr style="background:#eef2ff">
-<th style="padding:12px">Unité</th>
-<th style="padding:12px">Coeff.</th>
-<th style="padding:12px">Moyenne</th>
-<th style="padding:12px">Résultat</th>
+summary.innerHTML=units.map(unit=>`
+
+<tr>
+<td><b>${unit.id}</b></td>
+<td>${unit.coef}</td>
+<td>${unit.credits}</td>
+<td id="summary_${unit.id}">--</td>
+<td id="summary_status_${unit.id}">En attente</td>
 </tr>
-</thead>
-<tbody>
-${units.map(u=>`
-<tr style="border-bottom:1px solid #e8edf5">
-<td style="padding:12px;font-weight:bold">${u.id}</td>
-<td style="padding:12px">${u.coef}</td>
-<td style="padding:12px" id="summary_${u.id}">--</td>
-<td style="padding:12px" id="summary_status_${u.id}">--</td>
-</tr>
-`).join("")}
-</tbody>
-</table>
-<p style="margin-top:15px;font-size:13px;color:#64748b">
-Total : 18 coefficients | 30 crédits
-</p>
-`;
+
+`).join("");
 
 }
 
 function updateSummary(){
 
-units.forEach(u=>{
+units.forEach(unit=>{
 
-const avg=document.getElementById(u.id+"_average").textContent;
-const status=document.getElementById(u.id+"_status").textContent;
+const average=document.getElementById(
+unit.id+"_average"
+).textContent;
 
-document.getElementById("summary_"+u.id).textContent=
-avg.startsWith("--")?"--":avg;
+const status=document.getElementById(
+unit.id+"_status"
+).textContent;
 
-document.getElementById("summary_status_"+u.id).textContent=
-status.includes("validée")?status:"En attente";
+document.getElementById(
+"summary_"+unit.id
+).textContent=average;
+
+const statusCell=document.getElementById(
+"summary_status_"+unit.id
+);
+
+statusCell.textContent=status;
+
+statusCell.style.color=
+status.includes("validée")?"#15803d":
+status.includes("non validée")?"#dc2626":"#64748b";
 
 });
 
 }
+
+// ======================================
+// SAUVEGARDE AUTOMATIQUE
+// ======================================
 
 function saveGrades(){
 
 const data={};
 
-allModules.forEach(m=>{
+allModules.forEach(module=>{
 
-data[m.id]={
-cc:m.type==="cc"?document.getElementById(m.id+"_cc").value:"",
-exam:document.getElementById(m.id+"_exam").value
+data[module.id]={
+
+cc:module.type==="cc"
+?document.getElementById(module.id+"_cc").value
+:"",
+
+exam:document.getElementById(module.id+"_exam").value
+
 };
 
 });
 
-localStorage.setItem("m2si_s3_grades",JSON.stringify(data));
+localStorage.setItem(
+"m2si_s3_grades",
+JSON.stringify(data)
+);
 
 }
+
+// ======================================
+// RÉCUPÉRATION DES NOTES
+// ======================================
 
 function loadGrades(){
 
 try{
 
-const data=JSON.parse(localStorage.getItem("m2si_s3_grades")||"{}");
+const data=JSON.parse(
+localStorage.getItem("m2si_s3_grades")||"{}"
+);
 
-allModules.forEach(m=>{
+allModules.forEach(module=>{
 
-if(!data[m.id])return;
+if(!data[module.id])return;
 
-if(m.type==="cc"){
-document.getElementById(m.id+"_cc").value=data[m.id].cc||"";
+if(module.type==="cc"){
+
+document.getElementById(
+module.id+"_cc"
+).value=data[module.id].cc||"";
+
 }
 
-document.getElementById(m.id+"_exam").value=data[m.id].exam||"";
+document.getElementById(
+module.id+"_exam"
+).value=data[module.id].exam||"";
 
 });
 
-}catch(e){}
+}catch(error){
+
+console.log("Aucune note sauvegardée");
+
+}
 
 calculate();
 
 }
+
+// ======================================
+// RÉINITIALISATION
+// ======================================
 
 function resetAll(){
 
-if(!confirm("Supprimer toutes les notes ?"))return;
+if(!confirm("Voulez-vous supprimer toutes les notes ?")){
+return;
+}
 
 localStorage.removeItem("m2si_s3_grades");
 
-allModules.forEach(m=>{
+allModules.forEach(module=>{
 
-if(m.type==="cc"){
-document.getElementById(m.id+"_cc").value="";
+if(module.type==="cc"){
+
+document.getElementById(
+module.id+"_cc"
+).value="";
+
 }
 
-document.getElementById(m.id+"_exam").value="";
+document.getElementById(
+module.id+"_exam"
+).value="";
 
 });
 
 calculate();
 
 }
+
+// LANCEMENT
 
 createApp();
 
 </script>
+
 </body>
 </html>
